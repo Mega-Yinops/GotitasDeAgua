@@ -1,0 +1,160 @@
+.objective {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #f0e5ff 50%, #e6f0ff 100%);
+}
+
+.objective .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.objective h2 {
+  font-size: 2.8rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 60px;
+  text-align: center;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  animation: titleSlideIn 0.8s ease-out;
+}
+
+.objective h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  border-radius: 2px;
+  animation: expandWidth 0.8s ease-out 0.2s both;
+}
+
+.main-objective {
+  margin-bottom: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.objective-card {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 4px solid #667eea;
+  animation: cardFadeIn 0.6s ease-out;
+}
+
+.objective-card.main {
+  max-width: 600px;
+  border-left-color: #764ba2;
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  border: 2px solid #667eea;
+}
+
+.objective-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 70px rgba(102, 126, 234, 0.25);
+  border-left-color: #f093fb;
+}
+
+.objective-card .icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  animation: iconBounce 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+.objective-card h3 {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.objective-card p {
+  color: #555;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.specific-objectives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.specific-objectives .objective-card {
+  border-left-color: #667eea;
+  animation-delay: 0.1s;
+}
+
+.specific-objectives .objective-card:nth-child(2) {
+  border-left-color: #764ba2;
+  animation-delay: 0.2s;
+}
+
+@keyframes titleSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 80px;
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@media (max-width: 768px) {
+  .objective {
+    padding: 60px 20px;
+  }
+
+  .objective h2 {
+    font-size: 2rem;
+  }
+
+  .main-objective {
+    margin-bottom: 40px;
+  }
+
+  .objective-card {
+    padding: 25px;
+  }
+}

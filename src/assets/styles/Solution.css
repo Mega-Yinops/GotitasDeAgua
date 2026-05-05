@@ -1,0 +1,313 @@
+.solution {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 50%, #f09351 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.solution::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(240, 147, 251, 0.2) 0%, transparent 70%);
+  animation: floatCircle 25s ease-in-out infinite;
+}
+
+.solution .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.solution h2 {
+  font-size: 2.8rem;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: 700;
+  animation: titleFadeInDown 0.8s ease-out;
+}
+
+.solution .intro {
+  font-size: 1.2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 60px;
+  font-weight: 600;
+  animation: subtitleSlideUp 0.8s ease-out 0.1s both;
+}
+
+.solution-axes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.axis {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 5px solid #667eea;
+  text-align: center;
+  animation: axisFadeIn 0.6s ease-out;
+}
+
+.axis:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.axis:nth-child(2) {
+  border-top-color: #764ba2;
+  animation-delay: 0.15s;
+}
+
+.axis:nth-child(3) {
+  border-top-color: #f093fb;
+  animation-delay: 0.3s;
+}
+
+.axis:hover {
+  transform: translateY(-20px) scale(1.05);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+  border-top-color: #f093fb;
+}
+
+.axis-icon {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  display: inline-block;
+  animation: iconBounceAxis 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+.axis:nth-child(2) .axis-icon {
+  animation-delay: 0.3s;
+}
+
+.axis:nth-child(3) .axis-icon {
+  animation-delay: 0.6s;
+}
+
+.axis h3 {
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.axis > p {
+  color: #555;
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.axis ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.axis li {
+  padding: 10px 0;
+  color: #666;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: listItemFade 0.5s ease-out;
+}
+
+.axis:nth-child(1) li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.axis:nth-child(1) li:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.axis:nth-child(1) li:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.axis li:before {
+  content: '✓';
+  margin-right: 10px;
+  color: #f093fb;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.solution-cta {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  color: white;
+  padding: 60px 40px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+  animation: ctaFadeInScale 0.8s ease-out 0.4s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.solution-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: shine 3s ease-in-out infinite;
+}
+
+.solution-cta p {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  margin: 0;
+  font-weight: 300;
+  position: relative;
+  z-index: 1;
+}
+
+.solution-cta strong {
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes titleFadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtitleSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes axisFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconBounceAxis {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes listItemFade {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ctaFadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes floatCircle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+@media (max-width: 768px) {
+  .solution {
+    padding: 60px 20px;
+  }
+
+  .solution h2 {
+    font-size: 2rem;
+  }
+
+  .solution .intro {
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
+
+  .solution-axes {
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+
+  .axis {
+    padding: 25px;
+  }
+
+  .axis-icon {
+    font-size: 2.5rem;
+  }
+
+  .axis h3 {
+    font-size: 1.3rem;
+  }
+
+  .solution-cta {
+    padding: 40px 20px;
+  }
+
+  .solution-cta p {
+    font-size: 1.1rem;
+  }
+}

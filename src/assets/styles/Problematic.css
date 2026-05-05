@@ -1,0 +1,258 @@
+.problematic {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #fff5f0 50%, #ffe6e6 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.problematic::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(231, 76, 60, 0.1) 0%, transparent 70%);
+  animation: floatCircleReverse 25s ease-in-out infinite;
+}
+
+.problematic .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.problematic h2 {
+  font-size: 2.8rem;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: 700;
+  animation: titleFadeIn 0.8s ease-out;
+}
+
+.problematic .subtitle {
+  font-size: 1.5rem;
+  color: #e74c3c;
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 600;
+  animation: subtitleBounce 0.8s ease-out 0.1s both;
+}
+
+.problem-description {
+  text-align: center;
+  margin-bottom: 50px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.problem-description p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.8;
+  animation: fadeInScale 0.6s ease-out 0.2s both;
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.problem-item {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 4px solid #e74c3c;
+  animation: problemItemFadeIn 0.6s ease-out;
+}
+
+.problem-item:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.problem-item:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.problem-item:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.problem-item:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.problem-item:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 25px 60px rgba(231, 76, 60, 0.25);
+  border-top-color: #f09351;
+}
+
+.problem-icon {
+  font-size: 2.8rem;
+  margin-bottom: 15px;
+  display: inline-block;
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+.problem-item:nth-child(2) .problem-icon {
+  animation-delay: 0.2s;
+}
+
+.problem-item:nth-child(3) .problem-icon {
+  animation-delay: 0.4s;
+}
+
+.problem-item:nth-child(4) .problem-icon {
+  animation-delay: 0.6s;
+}
+
+.problem-item h4 {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.problem-item p {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.problem-critical {
+  background: linear-gradient(135deg, #e74c3c20 0%, #c0392b20 100%);
+  border: 3px solid #e74c3c;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: criticalPulse 2s ease-in-out infinite;
+}
+
+.problem-critical p {
+  font-size: 1.15rem;
+  color: #2c3e50;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.problem-critical strong {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+@keyframes titleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes subtitleBounce {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes problemItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes criticalPulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 0 rgba(231, 76, 60, 0.3);
+  }
+  50% {
+    box-shadow: inset 0 0 0 3px rgba(231, 76, 60, 0.1);
+  }
+}
+
+@keyframes floatCircleReverse {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+}
+
+@media (max-width: 768px) {
+  .problematic {
+    padding: 60px 20px;
+  }
+
+  .problematic h2 {
+    font-size: 2rem;
+  }
+
+  .problematic .subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+  }
+
+  .problem-grid {
+    gap: 20px;
+  }
+
+  .problem-item {
+    padding: 20px;
+  }
+
+  .problem-critical {
+    padding: 25px;
+  }
+
+  .problem-critical p {
+    font-size: 1rem;
+  }
+}
